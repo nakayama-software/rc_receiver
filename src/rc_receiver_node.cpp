@@ -91,14 +91,16 @@ private:
                 msg.ch10 = j.value("ch10", 0);
                 msg.failsafe   = j.value("failsafe", false);
                 msg.lost_frame = j.value("lost_frame", false);
+                msg.battery_voltage = j.value("battery_voltage", -1.0f);
+                msg.battery_percent = j.value("battery_percent", -1.0f);
 
                 radio_pub_->publish(msg);
 
                 RCLCPP_INFO(this->get_logger(),
-                            "RC ch1-10: %d %d %d %d %d %d %d %d %d %d | FS:%d LF:%d",
+                            "RC ch1-10: %d %d %d %d %d %d %d %d %d %d | FS:%d LF:%d | battery: %f %f",
                             msg.ch1, msg.ch2, msg.ch3, msg.ch4, msg.ch5,
                             msg.ch6, msg.ch7, msg.ch8, msg.ch9, msg.ch10,
-                            msg.failsafe, msg.lost_frame);
+                            msg.failsafe, msg.lost_frame, msg.battery_voltage, msg.battery_percent);
 
             } catch (const std::exception &e) {
                 RCLCPP_WARN(this->get_logger(), "JSON parse error: %s", e.what());

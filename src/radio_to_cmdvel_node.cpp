@@ -61,7 +61,7 @@ private:
 
     // Robot speed limits (adjust to the robot)
     double max_linear_vel_  = 0.5;  // m/s
-    double max_angular_vel_ = 1.68;  // rad/s
+    double max_angular_vel_ = 1.0; //1.68;  // rad/s
 };
 
 int main(int argc, char *argv[])

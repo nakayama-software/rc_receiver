@@ -11,3 +11,5 @@ int32 ch9
 int32 ch10
 bool failsafe
 bool lost_frame
+float32 battery_voltage
+float32 battery_percent
